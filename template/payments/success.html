@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment complete — Almost Fit</title>
+<link rel="stylesheet" href="{% static 'Css/main.css' %}">
+<link rel="stylesheet" href="{% static 'Css/theme-indigo-violet.css' %}">
+<link rel="stylesheet" href="{% static 'Css/payments-esewa.css' %}">
+</head>
+<body>
+<div class="pay-flow">
+  <div class="pay-brand">
+    <a href="/" class="pay-back">← Home</a>
+    <a href="/" class="pay-brand-mark">Almost Fit<span>· Payment</span></a>
+    <span class="pay-brand-spacer" aria-hidden="true"></span>
+  </div>
+
+  <div class="pay-steps" aria-label="Progress">
+    <div class="pay-step-line" aria-hidden="true"></div>
+    <div class="pay-step pay-step--done"><span class="num">✓</span> Review</div>
+    <div class="pay-step pay-step--done"><span class="num">✓</span> eSewa</div>
+    <div class="pay-step pay-step--active"><span class="num">3</span> Done</div>
+  </div>
+
+  <div class="pay-result card">
+    <div class="pay-result-top"></div>
+    <div class="pay-result-icon">✓</div>
+    <h2>Payment received</h2>
+    <p>Your membership is now active. You can manage bookings and plans from your member portal.</p>
+
+    {% if enrollment %}
+    <div class="pay-receipt">
+      <div class="pay-receipt-row"><span>Plan</span><strong>{{ enrollment.plan.name }}</strong></div>
+      <div class="pay-receipt-row"><span>Starts</span><strong>{{ enrollment.start_date|date:"M d, Y" }}</strong></div>
+      <div class="pay-receipt-row"><span>Expires</span><strong>{{ enrollment.end_date|date:"M d, Y" }}</strong></div>
+      {% if transaction.esewa_ref_id %}
+      <div class="pay-receipt-row"><span>eSewa reference</span><code>{{ transaction.esewa_ref_id }}</code></div>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    <div class="pay-result-actions">
+      <a href="/portal/member/" class="btn btn-primary w-full" style="justify-content:center;">Open member portal</a>
+      <a href="/" class="btn btn-outline w-full" style="justify-content:center;">Back to website</a>
+    </div>
+  </div>
+</div>
+<script>
+const t = localStorage.getItem('theme') || 'dark';
+document.documentElement.setAttribute('data-theme', t);
+</script>
+</body>
+</html>

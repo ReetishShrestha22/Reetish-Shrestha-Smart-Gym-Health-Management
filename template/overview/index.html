@@ -1,0 +1,303 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Almost Fit — Fitness & Membership Management</title>
+<meta name="description" content="Member management, trainer tools, and secure payments for modern fitness businesses.">
+<link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon.png' %}">
+<link rel="icon" type="image/png" sizes="192x192" href="{% static 'img/favicon.png' %}">
+<link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/favicon.png' %}">
+<link rel="shortcut icon" href="{% static 'img/favicon.png' %}">
+<link rel="stylesheet" href="{% static 'Css/main.css' %}">
+<link rel="stylesheet" href="{% static 'Css/theme-indigo-violet.css' %}">
+<link rel="stylesheet" href="{% static 'Css/landing.css' %}">
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="/" class="nav-logo">
+    <img src="{% static 'img/logo.png' %}" alt="Almost Fit logo" class="logo-image">
+    <span>Almost Fit</span>
+  </a>
+  <div class="nav-links" id="nav-links">
+    <a href="#plans">Plans</a>
+    <a href="#trainers">Trainers</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#news">News</a>
+    <a href="#contact">Contact</a>
+    <a href="/login/" class="btn btn-outline btn-sm">Login</a>
+    <a href="/register/" class="btn btn-primary btn-sm">Join Now</a>
+  </div>
+  <button class="hamburger-nav" onclick="document.getElementById('nav-links').classList.toggle('open')">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-particles" id="particles" aria-hidden="true"></div>
+  <div class="hero-content" data-aos="fade-up">
+    <div class="hero-badge-wrap">
+      <div class="hero-badge" role="status" aria-label="Nepal number one gym, trusted nationwide">
+        <span class="hero-badge-rule" aria-hidden="true"></span>
+        <div class="hero-badge-row">
+          <span class="hero-badge-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l2.4 7.4h7.6l-6 4.6 2.3 7-6-4.6-6 4.6 2.3-7-6-4.6h7.6L12 2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </span>
+          <div class="hero-badge-copy">
+            <span class="hero-badge-kicker">Trusted nationwide</span>
+            <span class="hero-badge-title">Nepal No.1 Gym</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <h1>Run your gym with clarity.<br><span class="accent">Delight your members.</span></h1>
+    <p>Scheduling, plans, trainer workflows, and secure local payments — one system your team and members can rely on.</p>
+    <div class="hero-cta">
+      <a href="/register/" class="btn btn-primary">Get started</a>
+      <a href="#plans" class="btn btn-outline">View plans</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="stats-container">
+    <div class="stat-item" data-aos="fade-up" data-aos-delay="0">
+      <div class="stat-num" data-target="{{ total_members }}">0</div>
+      <div class="stat-label">Active Members</div>
+    </div>
+    <div class="stat-item" data-aos="fade-up" data-aos-delay="100">
+      <div class="stat-num" data-target="{{ total_trainers }}">0</div>
+      <div class="stat-label">Expert Trainers</div>
+    </div>
+    <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
+      <div class="stat-num" data-target="{{ years_of_excellence }}">0</div>
+      <div class="stat-label">Years of Excellence</div>
+    </div>
+    <div class="stat-item" data-aos="fade-up" data-aos-delay="300">
+      <div class="stat-num" data-target="{{ total_sessions }}">0</div>
+      <div class="stat-label">Sessions Completed</div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section class="plans-section" id="plans">
+  <div data-aos="fade-up">
+    <div class="section-tag">Membership plans</div>
+    <h2 class="section-main-title">Plans that fit your goals</h2>
+    <p class="section-sub">Transparent pricing and secure checkout with eSewa.</p>
+  </div>
+  <div class="plans-grid">
+    {% for plan in plans %}
+    <div class="plan-card {% if plan.is_popular %}popular{% endif %}" data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}00">
+      {% if plan.is_popular %}<div class="popular-badge">Most popular</div>{% endif %}
+      {% if plan.image_url %}
+      <img src="{{ plan.image_url }}" alt="{{ plan.name }}" class="plan-image" loading="lazy">
+      {% endif %}
+      <div class="plan-name">{{ plan.name }}</div>
+      <div class="plan-price">NPR {{ plan.price }}<span>/{{ plan.duration_days }} days</span></div>
+      <ul class="plan-features">
+        {% for feature in plan.features %}<li>{{ feature }}</li>{% endfor %}
+      </ul>
+      {% if user.is_authenticated %}
+      <a href="/payments/pay/{{ plan.id }}/" class="btn btn-gold w-full" style="justify-content:center;">Pay with eSewa</a>
+      {% else %}
+      <a href="/register/?next=/payments/pay/{{ plan.id }}/" class="btn btn-primary w-full" style="justify-content:center;">Join & Pay with eSewa</a>
+      {% endif %}
+    </div>
+    {% empty %}
+    <div style="grid-column:1/-1;text-align:center;color:var(--text-muted);">Membership plans coming soon!</div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- TRAINERS -->
+<section class="trainers-section" id="trainers">
+  <div data-aos="fade-up">
+    <div class="section-tag">Trainers</div>
+    <h2 class="section-main-title">Meet Your Trainers</h2>
+    <p class="section-sub">World-class instructors dedicated to your transformation.</p>
+  </div>
+  <div class="trainers-grid">
+    {% for trainer in trainers %}
+    <div class="trainer-card" data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}00">
+      <img src="{{ trainer.get_profile_image }}" alt="{{ trainer.user.get_full_name }}" class="trainer-img" loading="lazy"
+           onerror="this.src='https://ui-avatars.com/api/?name={{ trainer.user.email }}&background=6366f1&color=fff&size=200'">
+      <div class="trainer-info">
+        <div class="trainer-name">{{ trainer.user.get_full_name|default:trainer.user.email }}</div>
+        <div class="trainer-spec">{{ trainer.speciality|default:"Fitness Trainer" }}</div>
+        <div class="trainer-bio">{{ trainer.bio|default:"Dedicated to helping you reach your fitness goals." }}</div>
+      </div>
+    </div>
+    {% empty %}
+    <div style="grid-column:1/-1;color:var(--text-muted);">Trainers profiles coming soon!</div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div data-aos="fade-up">
+    <div class="section-tag">Gallery</div>
+    <h2 class="section-main-title">Our Facility & Achievements</h2>
+  </div>
+  <div class="gallery-grid">
+    {% for img in gallery %}
+    <div class="gallery-item" data-aos="zoom-in" data-aos-delay="{{ forloop.counter0 }}0">
+      <img src="{{ img.image_url }}" alt="{{ img.caption }}" loading="lazy">
+    </div>
+    {% empty %}
+    {% for i in "123456789012" %}
+    <div class="gallery-item" style="background:linear-gradient(135deg,var(--bg-card),var(--bg-dark));display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;">Photo</div>
+    {% endfor %}
+    {% endfor %}
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="testimonials">
+  <div data-aos="fade-up">
+    <div class="section-tag">Testimonials</div>
+    <h2 class="section-main-title">What Our Members Say</h2>
+  </div>
+  <div class="testimonials-carousel">
+    <div class="testimonial-card" data-aos="fade-up" data-aos-delay="0">
+      <div class="testimonial-stars">★★★★★</div>
+      <div class="testimonial-text">"Lost 15kg in 4 months! The personalized diet plan from my trainer made all the difference. Almost Fit changed my life completely."</div>
+      <div class="testimonial-author"><div class="testimonial-avatar">R</div><div><div style="font-weight:600;font-size:.9rem;">Rajesh Thapa</div><div style="font-size:.75rem;color:var(--text-muted);">Member since 2024</div></div></div>
+    </div>
+    <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+      <div class="testimonial-stars">★★★★★</div>
+      <div class="testimonial-text">"The eSewa payment and online booking is so convenient. I can manage everything from my phone. Best gym platform in Nepal!"</div>
+      <div class="testimonial-author"><div class="testimonial-avatar">S</div><div><div style="font-weight:600;font-size:.9rem;">Sunita Rai</div><div style="font-size:.75rem;color:var(--text-muted);">Member since 2024</div></div></div>
+    </div>
+    <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+      <div class="testimonial-stars">★★★★★</div>
+      <div class="testimonial-text">"My trainer tracks my progress in real-time and adjusts my workout. The progress charts keep me motivated every single day."</div>
+      <div class="testimonial-author"><div class="testimonial-avatar">B</div><div><div style="font-weight:600;font-size:.9rem;">Bikash Gurung</div><div style="font-size:.75rem;color:var(--text-muted);">Member since 2023</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+{% if announcements %}
+<section class="news-section" id="news">
+  <div data-aos="fade-up">
+    <div class="section-tag">News</div>
+    <h2 class="section-main-title">Latest from Almost Fit</h2>
+  </div>
+  <div class="news-grid">
+    {% for ann in announcements %}
+    <div class="news-card" data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}00">
+      {% if ann.image_url %}<img src="{{ ann.image_url }}" alt="{{ ann.title }}" class="news-img" loading="lazy">{% endif %}
+      <div class="news-body">
+        <div class="news-date">{{ ann.created_at|date:"M d, Y" }}</div>
+        <div class="news-title">{{ ann.title }}</div>
+        <div class="news-excerpt">{{ ann.body|truncatechars:120 }}</div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-container">
+    <div class="contact-info" data-aos="fade-right">
+      <div class="section-tag">Contact</div>
+      <h2 class="section-main-title">Get In Touch</h2>
+      <p>We're here to help you start your fitness journey. Visit us or reach out anytime.</p>
+      <div class="contact-detail"><div class="ico">A</div><div><strong>Address</strong><br><span style="color:var(--text-muted);">Kathmandu, Nepal</span></div></div>
+      <div class="contact-detail"><div class="ico">P</div><div><strong>Phone</strong><br><span style="color:var(--text-muted);">+977-9800000000</span></div></div>
+      <div class="contact-detail"><div class="ico">E</div><div><strong>Email</strong><br><span style="color:var(--text-muted);">almostfit.nepal@gmail.com</span></div></div>
+      <div class="contact-map-placeholder" role="img" aria-label="Map placeholder">Map</div>
+    </div>
+    <div class="contact-form" data-aos="fade-left">
+      <h3 style="margin-bottom:24px;">Send a Message</h3>
+      <div class="form-group"><label class="form-label">Your Name</label><input type="text" class="form-control" placeholder="Hari Prasad Sharma"></div>
+      <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-control" placeholder="you@example.com"></div>
+      <div class="form-group"><label class="form-label">Message</label><textarea class="form-control" rows="4" placeholder="How can we help you?"></textarea></div>
+      <button type="button" class="btn btn-primary w-full" style="justify-content:center;" onclick="showToast('Message sent. We will respond shortly.','success')">Send message</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-logo">Almost Fit</div>
+  <p>Fitness operations and member experience — built for growth.</p>
+  <p class="footer-meta">© 2026 Almost Fit. All rights reserved.</p>
+</footer>
+
+<div id="toast-container"></div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="{% static 'JS/portal.js' %}"></script>
+<script>
+// AOS init
+AOS.init({ duration: 480, once: true, easing: 'ease-out', offset: 40 });
+
+// Navbar scroll effect
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Animated counter
+function animateCounter(el, target) {
+  let start = 0;
+  const step = Math.ceil(target / 60);
+  const timer = setInterval(() => {
+    start += step;
+    if (start >= target) { el.textContent = target.toLocaleString(); clearInterval(timer); }
+    else el.textContent = start.toLocaleString();
+  }, 25);
+}
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const target = parseInt(e.target.dataset.target) || 0;
+      animateCounter(e.target, target);
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.stat-num[data-target]').forEach(el => io.observe(el));
+
+// Hero particles (falling + drift; skipped if reduced motion)
+(function initHeroParticles() {
+  const wrap = document.getElementById('particles');
+  if (!wrap || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const n = 48;
+  for (let i = 0; i < n; i++) {
+    const p = document.createElement('span');
+    p.className = 'hero-particle';
+    const left = Math.random() * 100;
+    const dur = Math.random() * 4 + 7;
+    const delay = (i / n) * 0.9 + Math.random() * 0.35;
+    const size = Math.random() * 2.5 + 1.5;
+    const drift = (Math.random() - 0.5) * 120;
+    const op = Math.random() * 0.35 + 0.2;
+    p.style.left = left + '%';
+    p.style.animationDuration = dur + 's';
+    p.style.animationDelay = delay + 's';
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.setProperty('--p-drift', drift + 'px');
+    p.style.setProperty('--p-a', String(op));
+    wrap.appendChild(p);
+  }
+})();
+
+// Theme init
+const t = localStorage.getItem('theme')||'dark';
+document.documentElement.setAttribute('data-theme', t);
+</script>
+</body>
+</html>

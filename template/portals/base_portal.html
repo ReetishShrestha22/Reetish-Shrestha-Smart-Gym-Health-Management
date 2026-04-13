@@ -1,0 +1,87 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Almost Fit Portal{% endblock %}</title>
+<link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon.png' %}">
+<link rel="icon" type="image/png" sizes="192x192" href="{% static 'img/favicon.png' %}">
+<link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/favicon.png' %}">
+<link rel="shortcut icon" href="{% static 'img/favicon.png' %}">
+<link rel="stylesheet" href="{% static 'Css/main.css' %}">
+<link rel="stylesheet" href="{% static 'Css/theme-indigo-violet.css' %}">
+<link rel="stylesheet" href="{% static 'Css/portal.css' %}">
+<link rel="stylesheet" href="{% static 'Css/portal-ui.css' %}">
+{% block extra_css %}{% endblock %}
+</head>
+<body>
+{% csrf_token %}
+
+<div class="portal-layout">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="/" class="sidebar-logo">
+        <img src="{% static 'img/logo.png' %}" alt="Almost Fit logo" class="logo-image">
+        <div>
+          <div class="logo-text">Almost Fit</div>
+          <div class="logo-sub">{% block portal_name %}Portal{% endblock %}</div>
+        </div>
+      </a>
+    </div>
+
+    <div class="sidebar-user">
+      <img src="{{ profile.get_profile_image }}" class="user-avatar" alt="avatar"
+           onerror="this.src='https://ui-avatars.com/api/?name={{ user.email }}&background=6366f1&color=fff'">
+      <div>
+        <div class="user-name">{{ user.get_full_name|default:user.email|truncatechars:22 }}</div>
+        <div class="user-role">{{ profile.role }}</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      {% block sidebar_nav %}{% endblock %}
+    </nav>
+
+    <div class="sidebar-footer">
+      <button type="button" class="theme-toggle" id="theme-toggle-btn" onclick="toggleTheme()">Light appearance</button>
+      <a href="/logout/" class="nav-item" style="color:var(--red);">
+        <span class="nav-icon" aria-hidden="true"></span> Sign out
+      </a>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- Main -->
+  <main class="portal-main">
+    <div class="portal-topbar">
+      <div>
+        <button type="button" class="hamburger" onclick="toggleSidebar()" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <h1 class="page-title" id="page-title">{% block default_title %}Dashboard{% endblock %}</h1>
+        <p class="page-subtitle" id="page-subtitle"></p>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="/" class="btn btn-outline btn-sm">Home</a>
+        {% block topbar_extra %}{% endblock %}
+      </div>
+    </div>
+
+    {% block portal_content %}{% endblock %}
+  </main>
+</div>
+
+<div id="toast-container"></div>
+
+<script src="{% static 'JS/cloudinary.js' %}"></script>
+<script src="{% static 'JS/portal.js' %}"></script>
+<script>
+const CLOUDINARY_CLOUD = "{{ CLOUDINARY_CLOUD_NAME }}";
+const CLOUDINARY_PRESET = "{{ CLOUDINARY_UPLOAD_PRESET }}";
+</script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>
